@@ -13,7 +13,8 @@ class PaginationHandler extends Handlers {
 
     public function handler()
     {
-        $query = static::getEloquentQuery();
+        // The public API only returns published posts, never drafts.
+        $query = static::getEloquentQuery()->where('is_published', true);
         $model = static::getModel();
 
         $query = QueryBuilder::for($query)
