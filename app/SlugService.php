@@ -12,9 +12,20 @@ class SlugService {
             return;
         }
 
-        if (($get('slug') ?? '') === Str::slug($old)) {
-            $slug = $model->generateUniqueSlug(Str::slug($state));
+        $current = $get('slug') ?? '';
+
+        if ($current === '' || $current === self::base($old)) {
+            $slug = $model->generateUniqueSlug(self::base($state));
             $set('slug', $slug);
         }
+    }
+
+    // Titles with no Latin letters (e.g. Chinese) would give an empty slug.
+    private static function base(?string $text): string {
+        if (empty($text)) {
+            return '';
+        }
+
+        return Str::slug($text) ?: 'post-'.substr(md5($text), 0, 8);
     }
 }
