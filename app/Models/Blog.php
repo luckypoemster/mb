@@ -32,6 +32,12 @@ class Blog extends Model implements HasAllowedSorts, HasAllowedFilters, HasAllow
         'tags' => 'array',
     ];
 
+    // Keep Chinese tags readable in the database so tag filtering can match them.
+    protected function asJson($value, $flags = 0)
+    {
+        return json_encode($value, $flags | JSON_UNESCAPED_UNICODE);
+    }
+
     public function category(): BelongsTo
     {
         return $this->belongsTo(CategoryBlog::class, 'category_blog_id');
