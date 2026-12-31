@@ -23,7 +23,7 @@ class DetailHandler extends Handlers
         $model = static::getModel();
 
         $query = QueryBuilder::for(
-            $query->where('slug', $slug)
+            $query->where('slug', $slug)->where('is_published', true)
         )->allowedIncludes($model::getAllowedIncludes() ?? [])
             ->first();
 
