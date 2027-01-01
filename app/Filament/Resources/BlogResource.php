@@ -47,7 +47,14 @@ class BlogResource extends Resource
                     
                 Forms\Components\Select::make('category_blog_id')
                     ->relationship('category', 'name')
-                    ->required(),
+                    ->required()
+                    // A browser-native <select> can show a choice the form never
+                    // received, so use Filament's dropdown and clear the error
+                    // as soon as a category is picked.
+                    ->native(false)
+                    ->preload()
+                    ->live()
+                    ->afterStateUpdated(fn (\Livewire\Component $livewire, Forms\Components\Select $component) => $livewire->resetValidation($component->getStatePath())),
                     
                 Forms\Components\TagsInput::make('tags')
                     ->separator(',')
